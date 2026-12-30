@@ -1,9 +1,9 @@
 """
-Brain Voltage Simulator: How neurons use voltage to produce and predict words.
+Brain Voltage Simulator: voltage traces and a separate toy word predictor.
 
-Simulates leaky integrate-and-fire (LIF) neurons with realistic membrane
-voltage dynamics. Words are encoded as spike patterns, and the network
-learns to predict the next word by adjusting synaptic weights (STDP-like learning).
+Simulates illustrative leaky integrate-and-fire (LIF) voltage dynamics.
+Separately, a token-transition matrix learns from adjacent words in built-in
+sentences. Its predictions do not use the simulated voltages or spikes.
 """
 
 import numpy as np
@@ -103,10 +103,9 @@ class BrainVocabulary:
 
 class PredictionLayer:
     """
-    Synaptic connections between word assemblies.
-    Learns which word follows which (like the brain's predictive coding).
-    Weights are adjusted by spike-timing: if word B fires after word A,
-    the A→B synapse strengthens (Hebbian / STDP-like learning).
+    Toy transition weights between word indices.
+    Adjacent tokens strengthen a directed transition; simulated spike times
+    and voltages are not inputs to this predictor.
     """
 
     def __init__(self, vocab: BrainVocabulary):
@@ -272,8 +271,8 @@ def main():
     # ── Step 4: Predictions ──
     print("\n  PHASE 3: PREDICTION (synaptic voting)")
     print("  ─────────────────────────────────────────────")
-    print("  Each word's spikes propagate through synapses.")
-    print("  The next word's assembly with strongest input wins.\n")
+    print("  The predictor uses transitions between adjacent words.")
+    print("  It does not use the simulated voltage or spike traces.\n")
 
     for word in ["the", "cat", "sat", "on", "dog", "chased"]:
         show_prediction(predictor, word)
@@ -311,9 +310,9 @@ def main():
             print(f"    \"{word:>8s}\" → avg voltage: {avg_v:+.1f}mV  spikes: {spikes}  {bar}")
 
     print(f"\n{'═' * 65}")
-    print("  KEY INSIGHT: The brain predicts words by voltage competition.")
-    print("  Neurons fire → spikes travel synapses → next word's assembly")
-    print("  gets excited → strongest assembly wins → you 'think' that word.")
+    print("  KEY INSIGHT: This demo has two independent toy components.")
+    print("  LIF neurons produce synthetic voltage and spike traces.")
+    print("  A token-transition matrix supplies the next-word predictions.")
     print(f"{'═' * 65}\n")
 
 
