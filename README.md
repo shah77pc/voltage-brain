@@ -1,0 +1,32 @@
+# Voltage Brain
+
+I built this small Python experiment to explore how a simplified leaky integrate-and-fire neuron responds to an input, and how synthetic word assemblies can be connected to a toy next-word predictor.
+
+There are two distinct pieces: a membrane-voltage simulator with threshold, peak, reset, and refractory state; and a transition-weight matrix trained on adjacent tokens in a few built-in, synthetic sentences. The latter is Hebbian-inspired and uses weight strengthening and decay, but it is not a measured spike-timing-dependent plasticity rule, a biological model of language production, or a modern language model. The simulated spike patterns do not directly train the transition matrix. This project is illustrative, not clinical or neuroscientific validation.
+
+## Computed voltage trace
+
+![Actual simulated voltage and spikes](docs/voltage-trace.svg)
+
+I generated the diagram from the original neuron class using 80 one-millisecond steps and a synthetic input schedule. It displays post-step model voltage, input, and seven observed simulated spike events. The accompanying CSV and JSON record the exact computed points and input schedule. These are model outputs, not a biological recording.
+
+## Run
+
+Python 3.11 or later and NumPy.
+
+```sh
+python -m pip install -r requirements.txt
+python voltage_brain.py
+```
+
+The original script prints synthetic voltage traces, spike rasters and toy next-token predictions. It uses small built-in sentences, not a downloaded corpus, and it can run offline. Some vocabulary ordering and generation behavior can vary between runs.
+
+## Tests
+
+```sh
+python -B -m unittest -v test_voltage_brain
+```
+
+The dependency-free tests execute the exact original LIFNeuron definition extracted through Python's AST to test resting voltage, threshold firing, reset and refractory behavior. With NumPy installed, the integration tests import the original full module and additionally exercise synthetic cell-assembly activation and transition learning. These are behavioral smoke checks, not evidence of predictive accuracy or biological realism.
+
+For this release, I ran the suite on Python 3.12.13: four dependency-free AST-extracted original-neuron checks passed; two full-module NumPy integration tests were skipped because NumPy was unavailable in the test interpreter. I have not verified the entire NumPy script runtime for this release.

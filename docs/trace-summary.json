@@ -1,0 +1,38 @@
+{
+  "source_sha256": "82737e45c565a12423d37d3643dc87775c0b0c3888a148b2110744367ad6df72",
+  "steps": 80,
+  "dt_ms": 1.0,
+  "spike_steps_ms": [
+    10,
+    17,
+    24,
+    31,
+    38,
+    48,
+    58
+  ],
+  "count": 7,
+  "input_schedule": [
+    [
+      0,
+      9,
+      0
+    ],
+    [
+      10,
+      39,
+      300
+    ],
+    [
+      40,
+      64,
+      100
+    ],
+    [
+      65,
+      79,
+      0
+    ]
+  ],
+  "description": "Post-step simulated voltage, using the class reset before each step. Synthetic model input rather than measured current."
+}
