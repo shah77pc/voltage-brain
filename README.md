@@ -6,7 +6,9 @@ There are two distinct pieces: a membrane-voltage simulator with threshold, peak
 
 ## Computed voltage trace
 
-![Actual simulated voltage and spikes](docs/voltage-trace.svg)
+![Actual simulated voltage and spikes](docs/voltage-trace.png)
+
+[SVG version](docs/voltage-trace.svg).
 
 I generated the diagram from the original neuron class using 80 one-millisecond steps and a synthetic input schedule. It displays post-step model voltage, input, and seven observed simulated spike events. The accompanying CSV and JSON record the exact computed points and input schedule. These are model outputs, not a biological recording.
 
@@ -29,4 +31,4 @@ python -B -m unittest -v test_voltage_brain
 
 The dependency-free tests execute the exact original LIFNeuron definition extracted through Python's AST to test resting voltage, threshold firing, reset and refractory behavior. With NumPy installed, the integration tests import the original full module and additionally exercise synthetic cell-assembly activation and transition learning. These are behavioral smoke checks, not evidence of predictive accuracy or biological realism.
 
-For this release, I ran the suite on Python 3.12.13: four dependency-free AST-extracted original-neuron checks passed; two full-module NumPy integration tests were skipped because NumPy was unavailable in the test interpreter. I have not verified the entire NumPy script runtime for this release.
+I re-ran the complete suite on Python 3.12.13 with NumPy 2.3.5 in an isolated environment: all six tests passed (four dependency-free neuron checks and two full-module integration tests). I also executed the original synthetic demo end to end without errors, and a direct import of the full module reproduced all 80 recorded voltage samples and seven spike events exactly. These are limited implementation and execution checks, not evidence of language prediction accuracy or biological validity.
